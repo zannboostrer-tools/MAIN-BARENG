@@ -134,6 +134,20 @@ func _make_hud() -> void:
     status_label.text = "Jelajahi kampung! Geser sisi kanan untuk memutar kamera."
     status_label.position = Vector2(20, 48)
     hud.add_child(status_label)
+    var joystick := Control.new()
+    joystick.name = "VirtualJoystick"
+    joystick.set_script(load("res://scripts/joystick.gd"))
+    joystick.anchor_left = 0.0
+    joystick.anchor_top = 1.0
+    joystick.anchor_right = 0.0
+    joystick.anchor_bottom = 1.0
+    joystick.offset_left = 24.0
+    joystick.offset_top = -184.0
+    joystick.offset_right = 184.0
+    joystick.offset_bottom = -24.0
+    joystick.joystick_changed.connect(func(value: Vector2): player.set_joystick(value))
+    hud.add_child(joystick)
+
     var jump := Button.new()
     jump.text = "LOMPAT"
     jump.anchor_left = 1
@@ -159,7 +173,7 @@ func _make_hud() -> void:
     crouch.pressed.connect(func(): player.call("toggle_crouch"))
     hud.add_child(crouch)
     var hint := Label.new()
-    hint.text = "PC: WASD bergerak • Mouse geser kamera • Spasi lompat"
+    hint.text = "Joystick kiri: bergerak • Geser kanan: kamera • WASD: PC"
     hint.anchor_top = 1
     hint.anchor_bottom = 1
     hint.offset_left = 20
